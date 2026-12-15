@@ -54,7 +54,22 @@ return <>
 {panel==='brands'&&<>{['Deliplus','Dontodent'].map(b=><div key={b}><h3>{b}</h3>{P.filter(x=>x.brand===b).map(row)}</div>)}{n>0&&go}</>}
 {panel==='menu'&&<div className="menu">{navigation}{cats.slice(1).map(c=><button key={c} onClick={()=>shop(c)}>{c}</button>)}</div>}
 {panel==='quiz'&&<><p>Quel soin recherchez-vous en priorité ?</p><div className="menu">{['Nettoyer mon visage','Hydrater mon visage','Prendre soin de mes pieds','Entretenir mon sourire'].map((t,i)=><button key={t} aria-pressed={choice===i} onClick={()=>choose(i)}>{t}</button>)}</div>{choice!=null&&<><h3>Votre sélection</h3>{P.filter(x=>x.i===[0,3,1,2][choice]).map(row)}</>}</>}
-{panel==='search'&&<><input aria-label="Recherche" autoFocus placeholder="Produit, marque, besoin…" value={q} onChange={e=>query(e.target.value)}/>{(()=>{let clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');let results=P.filter(x=>clean(Object.values(x).join(' ')).includes(clean(q.trim())));return results.length?results.map(row):<p>Aucun soin trouvé. Essayez « visage ».</p>})()}</>}
+{panel==='search'&&<>
+  <input type="search" aria-label="Recherche" autoFocus placeholder="Produit, marque, besoin…" value={q} onChange={e=>query(e.target.value)}/>
+  {(()=>{
+    const clean = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss')
+    const terms = clean(q).split(/[^a-z0-9]+/).filter(Boolean)
+    const results = terms.length || !q.trim() ? P.filter(x=>{
+      const text = clean(Object.values(x).join(' '))
+      return terms.every(term=>text.includes(term))
+    }) : []
+    return <>
+      <p role="status">{results.length ? results.length===1 ? '1 soin trouvé' : results.length+' soins trouvés' : 'Aucun soin trouvé. Essayez « visage » ou « pieds ».'}</p>
+      {q.trim() && <button className="textlink" onClick={()=>query('')}>Effacer la recherche</button>}
+      {results.map(row)}
+    </>
+  })()}
+</>}
 {panel==='fav'&&(fav.length?fav.map(i=><div key={i}>{row(P[i])}<button className="underline" onClick={()=>favorite(fav.filter(j=>j!==i))}>Retirer des favoris</button></div>):<><p>Enregistrez vos soins préférés avec le cœur.</p><button className="btn" onClick={()=>shop()}>Voir les soins</button></>)}
 {['quiz','fav','search'].includes(panel)&&n>0&&go}
 {panel==='cart'&&n>0&&<><div className="progress"><Truck/>{total<249?'Encore '+(249-total)+' DH pour la livraison offerte':'Livraison offerte !'}<progress value={total} max="249"/></div>{P.filter(x=>cart[x.i]).map(row)}</>}
