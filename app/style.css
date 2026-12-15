@@ -241,3 +241,30 @@ header .logo{width:46vw;max-width:210px}header{height:66px}
 .intro img{width:76px;height:76px}
 }
 @media(max-width:360px){header .logo{width:42vw}.ctas{gap:14px}}
+
+.previewLabel{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;margin-bottom:16px}
+.cardPrice,.addCare{display:flex;align-items:center;justify-content:space-between}
+.cardPrice{margin-top:12px;gap:6px;flex-wrap:wrap}
+.addCare{background:#f8e6e5;border-radius:6px;padding:0 14px;min-height:44px;font-size:14px;font-weight:600;gap:5px}
+.addCare:hover{background:var(--ink);color:white}
+.wa.contactAction{background:#146147;color:white;border-radius:6px;min-height:52px;padding:12px;justify-content:center;text-align:center}
+.wa.contactAction:hover{background:#104c39}
+.contactAction svg{flex:none}
+.detail .secondary{background:transparent;color:var(--ink);border:1px solid;width:100%;margin:12px 0}
+.detail .secondary:hover{background:#fae9e7}
+.detail .notice,.cartContact small{font-size:13px;color:#654854;line-height:1.55}
+.cartContact{position:sticky;bottom:0;background:#fffcfa;padding:14px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid #eadbd7;margin-top:20px;text-align:center}
+.cartContact small{display:block;margin:7px 0 0;text-transform:none;letter-spacing:0}
+dialog:has(.cartContact){padding-bottom:0;scroll-padding-bottom:132px}
+@media(max-width:1000px){
+.addCare{width:100%;justify-content:center}
+.ctas{flex-wrap:wrap;row-gap:4px}
+}
+@media(max-width:480px){
+.previewLabel{font-size:11px;margin-bottom:10px}
+.wa.contactAction{font-size:14px}
+.story .ctas{column-gap:12px}
+.story .ctas button{font-size:13px}
+.row img{width:54px}
+}
+@media(max-width:1000px){.waFloat{display:none}}

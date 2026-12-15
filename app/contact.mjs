@@ -3,7 +3,7 @@ const phone='212712340111'
 export function contactLink(products,cart,product){
  const hello='Bonjour Eurovya !'
  let msg=hello+' Pouvez-vous m’aider à choisir mes soins ?'
- if(product)msg=hello+' Je souhaite en savoir plus sur '+product.brand+' – '+product.name+' ('+product.price+' DH). Pouvez-vous me conseiller ?'
+ if(product)msg=hello+' Je souhaite en savoir plus sur '+product.brand+' – '+product.name+' ('+product.price+' DH). Pouvez-vous me confirmer sa disponibilité et son prix ?'
  if(cart?.some(q=>q>0)){
   const {shipping,due}=amounts(products,cart)
   const lines=products.filter(p=>cart[p.i]>0).map(p=>cart[p.i]+' × '+p.brand+' '+p.name)
