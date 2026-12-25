@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "next build --webpack && node tests/seo.mjs && node tests/contact.mjs && node tests/offer.mjs",
+    "build": "next build --webpack && node tests/seo.mjs && node tests/contact.mjs && node tests/offer.mjs && node tests/search.mjs",
     "dev": "next dev --webpack"
   },
   "dependencies": {
@@ -13,5 +13,6 @@
     "lucide-react": "latest",
     "tailwindcss": "^4",
     "@tailwindcss/postcss": "^4"
-  }
+  },
+  "type": "module"
 }
